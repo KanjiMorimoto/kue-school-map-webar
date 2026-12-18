@@ -1,0 +1,2615 @@
+{
+  "school": "京都教育大学附属高等学校",
+  "version": "1.0",
+  "coordinateSystem": {
+    "units": "meters",
+    "north": "-Z",
+    "east": "+X",
+    "up": "+Y",
+    "floorHeight": 3.6,
+    "slabHeight": 0.28
+  },
+  "buildings": [
+    {
+      "id": "bldg-main",
+      "name": "本館 (4F)",
+      "color": "#d99573",
+      "position": {
+        "x": -10,
+        "y": 17.5,
+        "z": 22
+      }
+    },
+    {
+      "id": "bldg-special",
+      "name": "特別教室棟 (3F)",
+      "color": "#d7c9ab",
+      "position": {
+        "x": -2,
+        "y": 14.5,
+        "z": -18.5
+      }
+    },
+    {
+      "id": "bldg-media",
+      "name": "メディアセンター (3F)",
+      "color": "#d9757e",
+      "position": {
+        "x": 49.5,
+        "y": 15,
+        "z": 9
+      }
+    },
+    {
+      "id": "bldg-connector",
+      "name": "連絡棟 (生徒昇降口)",
+      "color": "#c8a982",
+      "position": {
+        "x": 16,
+        "y": 9.6,
+        "z": 0
+      }
+    },
+    {
+      "id": "bldg-gym",
+      "name": "体育館",
+      "color": "#5683c4",
+      "position": {
+        "x": 13,
+        "y": 15.5,
+        "z": -91
+      }
+    },
+    {
+      "id": "bldg-volley",
+      "name": "バレーコート",
+      "color": "#d6b582",
+      "position": {
+        "x": 15.5,
+        "y": 2.5,
+        "z": -53.5
+      }
+    },
+    {
+      "id": "bldg-tennis",
+      "name": "テニスコート",
+      "color": "#6ea86d",
+      "position": {
+        "x": 45.8,
+        "y": 3,
+        "z": -91.5
+      }
+    },
+    {
+      "id": "bldg-dojo",
+      "name": "格技室・トレ室",
+      "color": "#c5a888",
+      "position": {
+        "x": 46.2,
+        "y": 7.6,
+        "z": -50
+      }
+    },
+    {
+      "id": "bldg-ground",
+      "name": "運動場 (134×107m)",
+      "color": "#33765f",
+      "position": {
+        "x": -134,
+        "y": 3,
+        "z": 27.5
+      }
+    },
+    {
+      "id": "bldg-dome",
+      "name": "天文台",
+      "color": "#64748b",
+      "position": {
+        "x": -22.2,
+        "y": 16,
+        "z": -20.5
+      }
+    }
+  ],
+  "rooms": [
+    {
+      "id": "m1-wc-w",
+      "name": "トイレ(西)",
+      "shortName": "トイレ(西)",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 1,
+      "category": "service",
+      "minor": true,
+      "position": {
+        "x": -53.74,
+        "y": 2.38,
+        "z": 18.04
+      },
+      "bounds": {
+        "x1": -55.8304347826087,
+        "x2": -51.64782608695652,
+        "z1": 14.744444444444444,
+        "z2": 21.344444444444445
+      }
+    },
+    {
+      "id": "m1-janitor",
+      "name": "用務員室",
+      "shortName": "用務員室",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 1,
+      "category": "admin",
+      "minor": false,
+      "position": {
+        "x": -53.74,
+        "y": 2.38,
+        "z": 23.3
+      },
+      "bounds": {
+        "x1": -55.8304347826087,
+        "x2": -51.64782608695652,
+        "z1": 21.344444444444445,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "m1-principal",
+      "name": "校長室",
+      "shortName": "校長室",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 1,
+      "category": "admin",
+      "minor": false,
+      "position": {
+        "x": -49.4,
+        "y": 2.38,
+        "z": 20
+      },
+      "bounds": {
+        "x1": -51.64782608695652,
+        "x2": -47.143478260869564,
+        "z1": 14.744444444444444,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "m1-print",
+      "name": "印刷室",
+      "shortName": "印刷室",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 1,
+      "category": "admin",
+      "minor": false,
+      "position": {
+        "x": -45.21,
+        "y": 2.38,
+        "z": 21.47
+      },
+      "bounds": {
+        "x1": -47.143478260869564,
+        "x2": -43.28260869565217,
+        "z1": 17.677777777777777,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "m1-office",
+      "name": "事務室",
+      "shortName": "事務室",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 1,
+      "category": "admin",
+      "minor": false,
+      "position": {
+        "x": -38.86,
+        "y": 2.38,
+        "z": 21.47
+      },
+      "bounds": {
+        "x1": -43.28260869565217,
+        "x2": -34.434782608695656,
+        "z1": 17.677777777777777,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "m1-entrance",
+      "name": "玄関",
+      "shortName": "玄関",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 1,
+      "category": "common",
+      "minor": false,
+      "position": {
+        "x": -30.41,
+        "y": 2.38,
+        "z": 22.81
+      },
+      "bounds": {
+        "x1": -34.434782608695656,
+        "x2": -26.391304347826086,
+        "z1": 17.677777777777777,
+        "z2": 27.944444444444446
+      }
+    },
+    {
+      "id": "m1-reception",
+      "name": "応接室",
+      "shortName": "応接室",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 1,
+      "category": "admin",
+      "minor": false,
+      "position": {
+        "x": -23.98,
+        "y": 2.38,
+        "z": 21.47
+      },
+      "bounds": {
+        "x1": -26.391304347826086,
+        "x2": -21.565217391304348,
+        "z1": 17.677777777777777,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "m1-counsel",
+      "name": "相談室",
+      "shortName": "相談室",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 1,
+      "category": "admin",
+      "minor": false,
+      "position": {
+        "x": -19.15,
+        "y": 2.38,
+        "z": 21.47
+      },
+      "bounds": {
+        "x1": -21.565217391304348,
+        "x2": -16.73913043478261,
+        "z1": 17.677777777777777,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "m1-nurse",
+      "name": "保健室",
+      "shortName": "保健室",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 1,
+      "category": "admin",
+      "minor": false,
+      "position": {
+        "x": -12.32,
+        "y": 2.38,
+        "z": 21.47
+      },
+      "bounds": {
+        "x1": -16.73913043478261,
+        "x2": -7.891304347826086,
+        "z1": 17.677777777777777,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "m1-wc-guest",
+      "name": "来客用トイレ",
+      "shortName": "来客用トイレ",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 1,
+      "category": "service",
+      "minor": true,
+      "position": {
+        "x": -5.64,
+        "y": 2.38,
+        "z": 22.93
+      },
+      "bounds": {
+        "x1": -7.891304347826086,
+        "x2": -3.3869565217391298,
+        "z1": 20.61111111111111,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "m1-locker-f",
+      "name": "女子ロッカー",
+      "shortName": "女子ロッカー",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 1,
+      "category": "service",
+      "minor": false,
+      "position": {
+        "x": 0.31,
+        "y": 2.38,
+        "z": 20.24
+      },
+      "bounds": {
+        "x1": -3.3869565217391298,
+        "x2": 4.013043478260869,
+        "z1": 15.233333333333333,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "m1-locker-m",
+      "name": "男子ロッカー",
+      "shortName": "男子ロッカー",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 1,
+      "category": "service",
+      "minor": false,
+      "position": {
+        "x": 7.71,
+        "y": 2.38,
+        "z": 20.24
+      },
+      "bounds": {
+        "x1": 4.013043478260869,
+        "x2": 11.413043478260875,
+        "z1": 15.233333333333333,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "m1-wc-e",
+      "name": "トイレ(1F東)",
+      "shortName": "トイレ(1F東)",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 1,
+      "category": "service",
+      "minor": true,
+      "position": {
+        "x": 14.79,
+        "y": 2.38,
+        "z": 23.3
+      },
+      "bounds": {
+        "x1": 11.413043478260875,
+        "x2": 18.16956521739131,
+        "z1": 21.344444444444445,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "m1-washitsu",
+      "name": "和室",
+      "shortName": "和室",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 1,
+      "category": "arts",
+      "minor": false,
+      "position": {
+        "x": 22.67,
+        "y": 2.38,
+        "z": 20
+      },
+      "bounds": {
+        "x1": 18.16956521739131,
+        "x2": 27.17826086956522,
+        "z1": 14.744444444444444,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "c1-shoe",
+      "name": "生徒昇降口",
+      "shortName": "生徒昇降口",
+      "building": "連絡棟",
+      "buildingId": "connector",
+      "floor": 1,
+      "category": "common",
+      "minor": false,
+      "position": {
+        "x": 16,
+        "y": 2.38,
+        "z": 9.42
+      },
+      "bounds": {
+        "x1": 12.666666666666664,
+        "x2": 19.333333333333332,
+        "z1": 4.666666666666664,
+        "z2": 14.172222222222224
+      }
+    },
+    {
+      "id": "c1-hall",
+      "name": "玄関ホール",
+      "shortName": "玄関ホール",
+      "building": "連絡棟",
+      "buildingId": "connector",
+      "floor": 1,
+      "category": "common",
+      "minor": false,
+      "position": {
+        "x": 13.33,
+        "y": 2.38,
+        "z": 0.57
+      },
+      "bounds": {
+        "x1": 8.333333333333332,
+        "x2": 18.333333333333332,
+        "z1": -3.5277777777777786,
+        "z2": 4.666666666666664
+      }
+    },
+    {
+      "id": "c1-vending",
+      "name": "自販機",
+      "shortName": "自販機",
+      "building": "連絡棟",
+      "buildingId": "connector",
+      "floor": 1,
+      "category": "common",
+      "minor": true,
+      "position": {
+        "x": 14.25,
+        "y": 2.38,
+        "z": -7.13
+      },
+      "bounds": {
+        "x1": 12.666666666666664,
+        "x2": 15.833333333333332,
+        "z1": -10.73888888888889,
+        "z2": -3.5277777777777786
+      }
+    },
+    {
+      "id": "c1-shop",
+      "name": "購買部",
+      "shortName": "購買部",
+      "building": "連絡棟",
+      "buildingId": "connector",
+      "floor": 1,
+      "category": "common",
+      "minor": false,
+      "position": {
+        "x": 17.67,
+        "y": 2.38,
+        "z": -7.13
+      },
+      "bounds": {
+        "x1": 15.833333333333332,
+        "x2": 19.5,
+        "z1": -10.73888888888889,
+        "z2": -3.5277777777777786
+      }
+    },
+    {
+      "id": "c1-storage",
+      "name": "倉庫",
+      "shortName": "倉庫",
+      "building": "連絡棟",
+      "buildingId": "connector",
+      "floor": 1,
+      "category": "service",
+      "minor": true,
+      "position": {
+        "x": 16.08,
+        "y": 2.38,
+        "z": -12.71
+      },
+      "bounds": {
+        "x1": 12.666666666666664,
+        "x2": 19.5,
+        "z1": -14.672222222222222,
+        "z2": -10.73888888888889
+      }
+    },
+    {
+      "id": "m2-council",
+      "name": "生徒会室",
+      "shortName": "生徒会室",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 2,
+      "category": "admin",
+      "minor": false,
+      "position": {
+        "x": -48.43,
+        "y": 5.98,
+        "z": 21.47
+      },
+      "bounds": {
+        "x1": -51.32608695652174,
+        "x2": -45.53478260869565,
+        "z1": 17.677777777777777,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "m2-guidance",
+      "name": "生徒指導部室",
+      "shortName": "生徒指導部室",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 2,
+      "category": "admin",
+      "minor": false,
+      "position": {
+        "x": -41.19,
+        "y": 5.98,
+        "z": 21.47
+      },
+      "bounds": {
+        "x1": -45.53478260869565,
+        "x2": -36.84782608695652,
+        "z1": 17.677777777777777,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "m2-broadcast",
+      "name": "放送室",
+      "shortName": "放送室",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 2,
+      "category": "media",
+      "minor": false,
+      "position": {
+        "x": -33.23,
+        "y": 5.98,
+        "z": 23.06
+      },
+      "bounds": {
+        "x1": -36.84782608695652,
+        "x2": -29.608695652173914,
+        "z1": 20.855555555555554,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "m2-31",
+      "name": "3-1",
+      "shortName": "3-1",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 2,
+      "category": "homeroom",
+      "minor": false,
+      "position": {
+        "x": -24.38,
+        "y": 5.98,
+        "z": 21.47
+      },
+      "bounds": {
+        "x1": -29.608695652173914,
+        "x2": -19.152173913043477,
+        "z1": 17.677777777777777,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "m2-32",
+      "name": "3-2",
+      "shortName": "3-2",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 2,
+      "category": "homeroom",
+      "minor": false,
+      "position": {
+        "x": -13.92,
+        "y": 5.98,
+        "z": 21.47
+      },
+      "bounds": {
+        "x1": -19.152173913043477,
+        "x2": -8.69565217391304,
+        "z1": 17.677777777777777,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "m2-wcf",
+      "name": "女子トイレ(2F)",
+      "shortName": "女子トイレ(2F)",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 2,
+      "category": "service",
+      "minor": true,
+      "position": {
+        "x": -6.04,
+        "y": 5.98,
+        "z": 23.06
+      },
+      "bounds": {
+        "x1": -8.69565217391304,
+        "x2": -3.3869565217391298,
+        "z1": 20.855555555555554,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "m2-33",
+      "name": "3-3",
+      "shortName": "3-3",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 2,
+      "category": "homeroom",
+      "minor": false,
+      "position": {
+        "x": 1.28,
+        "y": 5.98,
+        "z": 21.47
+      },
+      "bounds": {
+        "x1": -3.3869565217391298,
+        "x2": 5.943478260869568,
+        "z1": 17.677777777777777,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "m2-34",
+      "name": "3-4",
+      "shortName": "3-4",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 2,
+      "category": "homeroom",
+      "minor": false,
+      "position": {
+        "x": 10.45,
+        "y": 5.98,
+        "z": 21.47
+      },
+      "bounds": {
+        "x1": 5.943478260869568,
+        "x2": 14.952173913043481,
+        "z1": 17.677777777777777,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "m2-wcm",
+      "name": "男子トイレ(2F)",
+      "shortName": "男子トイレ(2F)",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 2,
+      "category": "service",
+      "minor": true,
+      "position": {
+        "x": 17.2,
+        "y": 5.98,
+        "z": 23.06
+      },
+      "bounds": {
+        "x1": 14.952173913043481,
+        "x2": 19.456521739130437,
+        "z1": 20.855555555555554,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "m2-study",
+      "name": "自習室",
+      "shortName": "自習室",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 2,
+      "category": "study",
+      "minor": false,
+      "position": {
+        "x": 22.35,
+        "y": 5.98,
+        "z": 21.47
+      },
+      "bounds": {
+        "x1": 19.456521739130437,
+        "x2": 25.247826086956522,
+        "z1": 17.677777777777777,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "c2-indiv",
+      "name": "個別学習室",
+      "shortName": "個別学習室",
+      "building": "連絡棟",
+      "buildingId": "connector",
+      "floor": 2,
+      "category": "study",
+      "minor": false,
+      "position": {
+        "x": 16.83,
+        "y": 5.98,
+        "z": 9.75
+      },
+      "bounds": {
+        "x1": 13.999999999999998,
+        "x2": 19.666666666666664,
+        "z1": 5.486111111111111,
+        "z2": 14.008333333333333
+      }
+    },
+    {
+      "id": "c2-meet3",
+      "name": "会議室(3)",
+      "shortName": "会議室(3)",
+      "building": "連絡棟",
+      "buildingId": "connector",
+      "floor": 2,
+      "category": "admin",
+      "minor": false,
+      "position": {
+        "x": 16.83,
+        "y": 5.98,
+        "z": 3.27
+      },
+      "bounds": {
+        "x1": 13.999999999999998,
+        "x2": 19.666666666666664,
+        "z1": 1.0611111111111136,
+        "z2": 5.486111111111111
+      }
+    },
+    {
+      "id": "c2-meet2",
+      "name": "会議室(2)",
+      "shortName": "会議室(2)",
+      "building": "連絡棟",
+      "buildingId": "connector",
+      "floor": 2,
+      "category": "admin",
+      "minor": false,
+      "position": {
+        "x": 16.83,
+        "y": 5.98,
+        "z": -1.15
+      },
+      "bounds": {
+        "x1": 13.999999999999998,
+        "x2": 19.666666666666664,
+        "z1": -3.3638888888888907,
+        "z2": 1.0611111111111136
+      }
+    },
+    {
+      "id": "c2-meet1",
+      "name": "会議室(1)",
+      "shortName": "会議室(1)",
+      "building": "連絡棟",
+      "buildingId": "connector",
+      "floor": 2,
+      "category": "admin",
+      "minor": false,
+      "position": {
+        "x": 16.83,
+        "y": 5.98,
+        "z": -5.49
+      },
+      "bounds": {
+        "x1": 13.999999999999998,
+        "x2": 19.666666666666664,
+        "z1": -7.625,
+        "z2": -3.3638888888888907
+      }
+    },
+    {
+      "id": "c2-archive",
+      "name": "資料室(2F)",
+      "shortName": "資料室(2F)",
+      "building": "連絡棟",
+      "buildingId": "connector",
+      "floor": 2,
+      "category": "admin",
+      "minor": false,
+      "position": {
+        "x": 16.83,
+        "y": 5.98,
+        "z": -9.51
+      },
+      "bounds": {
+        "x1": 13.999999999999998,
+        "x2": 19.666666666666664,
+        "z1": -11.394444444444444,
+        "z2": -7.625
+      }
+    },
+    {
+      "id": "c2-rest",
+      "name": "女性休養室",
+      "shortName": "女性休養室",
+      "building": "連絡棟",
+      "buildingId": "connector",
+      "floor": 2,
+      "category": "admin",
+      "minor": false,
+      "position": {
+        "x": 16.83,
+        "y": 5.98,
+        "z": -13.12
+      },
+      "bounds": {
+        "x1": 13.999999999999998,
+        "x2": 19.666666666666664,
+        "z1": -14.836111111111112,
+        "z2": -11.394444444444444
+      }
+    },
+    {
+      "id": "w2-walkway",
+      "name": "西側渡り廊下(2F)",
+      "shortName": "西渡り廊下",
+      "building": "連絡棟",
+      "buildingId": "connector",
+      "floor": 2,
+      "category": "common",
+      "minor": false,
+      "position": {
+        "x": -35.4,
+        "y": 5.98,
+        "z": -0.25
+      },
+      "bounds": {
+        "x1": -36.92307692307693,
+        "x2": -33.876923076923084,
+        "z1": -14.672222222222222,
+        "z2": 14.172222222222224
+      }
+    },
+    {
+      "id": "c3-walkway",
+      "name": "屋上の渡り廊下",
+      "shortName": "屋上渡り廊下",
+      "building": "連絡棟",
+      "buildingId": "connector",
+      "floor": 3,
+      "category": "common",
+      "minor": false,
+      "position": {
+        "x": 16,
+        "y": 9.58,
+        "z": -0.25
+      },
+      "bounds": {
+        "x1": 13,
+        "x2": 19,
+        "z1": -14.672222222222222,
+        "z2": 14.172222222222224
+      }
+    },
+    {
+      "id": "m3-prep-soc",
+      "name": "社会科準備室",
+      "shortName": "社会準備",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 3,
+      "category": "admin",
+      "minor": false,
+      "position": {
+        "x": -44.33,
+        "y": 9.58,
+        "z": 21.47
+      },
+      "bounds": {
+        "x1": -46.17826086956522,
+        "x2": -42.47826086956522,
+        "z1": 17.677777777777777,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "m3-prep-eng",
+      "name": "英語科準備室",
+      "shortName": "英語準備",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 3,
+      "category": "admin",
+      "minor": false,
+      "position": {
+        "x": -40.63,
+        "y": 9.58,
+        "z": 21.47
+      },
+      "bounds": {
+        "x1": -42.47826086956522,
+        "x2": -38.778260869565216,
+        "z1": 17.677777777777777,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "m3-prep-jpn",
+      "name": "国語科準備室",
+      "shortName": "国語準備",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 3,
+      "category": "admin",
+      "minor": false,
+      "position": {
+        "x": -36.85,
+        "y": 9.58,
+        "z": 21.47
+      },
+      "bounds": {
+        "x1": -38.778260869565216,
+        "x2": -34.91739130434783,
+        "z1": 17.677777777777777,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "m3-archive",
+      "name": "資料室(3F)",
+      "shortName": "資料室",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 3,
+      "category": "study",
+      "minor": false,
+      "position": {
+        "x": -32.26,
+        "y": 9.58,
+        "z": 23.06
+      },
+      "bounds": {
+        "x1": -34.91739130434783,
+        "x2": -29.608695652173914,
+        "z1": 20.855555555555554,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "m3-21",
+      "name": "2-1",
+      "shortName": "2-1",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 3,
+      "category": "homeroom",
+      "minor": false,
+      "position": {
+        "x": -24.38,
+        "y": 9.58,
+        "z": 21.47
+      },
+      "bounds": {
+        "x1": -29.608695652173914,
+        "x2": -19.152173913043477,
+        "z1": 17.677777777777777,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "m3-22",
+      "name": "2-2",
+      "shortName": "2-2",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 3,
+      "category": "homeroom",
+      "minor": false,
+      "position": {
+        "x": -13.92,
+        "y": 9.58,
+        "z": 21.47
+      },
+      "bounds": {
+        "x1": -19.152173913043477,
+        "x2": -8.69565217391304,
+        "z1": 17.677777777777777,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "m3-wcm",
+      "name": "男子トイレ(3F)",
+      "shortName": "男子トイレ(3F)",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 3,
+      "category": "service",
+      "minor": true,
+      "position": {
+        "x": -6.04,
+        "y": 9.58,
+        "z": 23.06
+      },
+      "bounds": {
+        "x1": -8.69565217391304,
+        "x2": -3.3869565217391298,
+        "z1": 20.855555555555554,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "m3-23",
+      "name": "2-3",
+      "shortName": "2-3",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 3,
+      "category": "homeroom",
+      "minor": false,
+      "position": {
+        "x": 1.28,
+        "y": 9.58,
+        "z": 21.47
+      },
+      "bounds": {
+        "x1": -3.3869565217391298,
+        "x2": 5.943478260869568,
+        "z1": 17.677777777777777,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "m3-24",
+      "name": "2-4",
+      "shortName": "2-4",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 3,
+      "category": "homeroom",
+      "minor": false,
+      "position": {
+        "x": 10.45,
+        "y": 9.58,
+        "z": 21.47
+      },
+      "bounds": {
+        "x1": 5.943478260869568,
+        "x2": 14.952173913043481,
+        "z1": 17.677777777777777,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "m3-wcf",
+      "name": "女子トイレ(3F)",
+      "shortName": "女子トイレ(3F)",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 3,
+      "category": "service",
+      "minor": true,
+      "position": {
+        "x": 17.2,
+        "y": 9.58,
+        "z": 23.06
+      },
+      "bounds": {
+        "x1": 14.952173913043481,
+        "x2": 19.456521739130437,
+        "z1": 20.855555555555554,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "m3-study",
+      "name": "学習室(3F)",
+      "shortName": "学習室(3F)",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 3,
+      "category": "study",
+      "minor": false,
+      "position": {
+        "x": 22.35,
+        "y": 9.58,
+        "z": 21.47
+      },
+      "bounds": {
+        "x1": 19.456521739130437,
+        "x2": 25.247826086956522,
+        "z1": 17.677777777777777,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "m4-geo",
+      "name": "地理教室",
+      "shortName": "地理教室",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 4,
+      "category": "science",
+      "minor": false,
+      "position": {
+        "x": -40.55,
+        "y": 13.18,
+        "z": 21.47
+      },
+      "bounds": {
+        "x1": -46.17826086956522,
+        "x2": -34.91739130434783,
+        "z1": 17.677777777777777,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "m4-geoprep",
+      "name": "地理準備室",
+      "shortName": "地理準備",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 4,
+      "category": "science",
+      "minor": false,
+      "position": {
+        "x": -32.26,
+        "y": 13.18,
+        "z": 23.06
+      },
+      "bounds": {
+        "x1": -34.91739130434783,
+        "x2": -29.608695652173914,
+        "z1": 20.855555555555554,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "m4-11",
+      "name": "1-1",
+      "shortName": "1-1",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 4,
+      "category": "homeroom",
+      "minor": false,
+      "position": {
+        "x": -24.38,
+        "y": 13.18,
+        "z": 21.47
+      },
+      "bounds": {
+        "x1": -29.608695652173914,
+        "x2": -19.152173913043477,
+        "z1": 17.677777777777777,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "m4-12",
+      "name": "1-2",
+      "shortName": "1-2",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 4,
+      "category": "homeroom",
+      "minor": false,
+      "position": {
+        "x": -13.92,
+        "y": 13.18,
+        "z": 21.47
+      },
+      "bounds": {
+        "x1": -19.152173913043477,
+        "x2": -8.69565217391304,
+        "z1": 17.677777777777777,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "m4-wcf",
+      "name": "女子トイレ(4F)",
+      "shortName": "女子トイレ(4F)",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 4,
+      "category": "service",
+      "minor": true,
+      "position": {
+        "x": -6.04,
+        "y": 13.18,
+        "z": 23.06
+      },
+      "bounds": {
+        "x1": -8.69565217391304,
+        "x2": -3.3869565217391298,
+        "z1": 20.855555555555554,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "m4-13",
+      "name": "1-3",
+      "shortName": "1-3",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 4,
+      "category": "homeroom",
+      "minor": false,
+      "position": {
+        "x": 1.28,
+        "y": 13.18,
+        "z": 21.47
+      },
+      "bounds": {
+        "x1": -3.3869565217391298,
+        "x2": 5.943478260869568,
+        "z1": 17.677777777777777,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "m4-14",
+      "name": "1-4",
+      "shortName": "1-4",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 4,
+      "category": "homeroom",
+      "minor": false,
+      "position": {
+        "x": 10.45,
+        "y": 13.18,
+        "z": 21.47
+      },
+      "bounds": {
+        "x1": 5.943478260869568,
+        "x2": 14.952173913043481,
+        "z1": 17.677777777777777,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "m4-wcm",
+      "name": "男子トイレ(4F)",
+      "shortName": "男子トイレ(4F)",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 4,
+      "category": "service",
+      "minor": true,
+      "position": {
+        "x": 17.2,
+        "y": 13.18,
+        "z": 23.06
+      },
+      "bounds": {
+        "x1": 14.952173913043481,
+        "x2": 19.456521739130437,
+        "z1": 20.855555555555554,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "m4-study",
+      "name": "学習室(4F)",
+      "shortName": "学習室(4F)",
+      "building": "本館",
+      "buildingId": "main",
+      "floor": 4,
+      "category": "study",
+      "minor": false,
+      "position": {
+        "x": 23.32,
+        "y": 13.18,
+        "z": 21.47
+      },
+      "bounds": {
+        "x1": 19.456521739130437,
+        "x2": 27.17826086956522,
+        "z1": 17.677777777777777,
+        "z2": 25.255555555555556
+      }
+    },
+    {
+      "id": "s1-homeprep",
+      "name": "家庭科準備室",
+      "shortName": "家庭準備",
+      "building": "特別教室棟",
+      "buildingId": "special",
+      "floor": 1,
+      "category": "arts",
+      "minor": false,
+      "position": {
+        "x": -33.88,
+        "y": 2.38,
+        "z": -23.68
+      },
+      "bounds": {
+        "x1": -37.67045454545455,
+        "x2": -30.09090909090909,
+        "z1": -25.755555555555556,
+        "z2": -21.6
+      }
+    },
+    {
+      "id": "s1-home",
+      "name": "家庭科教室",
+      "shortName": "家庭科教室",
+      "building": "特別教室棟",
+      "buildingId": "special",
+      "floor": 1,
+      "category": "arts",
+      "minor": false,
+      "position": {
+        "x": -21.03,
+        "y": 2.38,
+        "z": -21.97
+      },
+      "bounds": {
+        "x1": -30.09090909090909,
+        "x2": -11.96590909090909,
+        "z1": -25.755555555555556,
+        "z2": -18.177777777777777
+      }
+    },
+    {
+      "id": "s1-chemprep",
+      "name": "化学準備室",
+      "shortName": "化学準備",
+      "building": "特別教室棟",
+      "buildingId": "special",
+      "floor": 1,
+      "category": "science",
+      "minor": false,
+      "position": {
+        "x": -8.84,
+        "y": 2.38,
+        "z": -21.97
+      },
+      "bounds": {
+        "x1": -11.96590909090909,
+        "x2": -5.704545454545453,
+        "z1": -25.755555555555556,
+        "z2": -18.177777777777777
+      }
+    },
+    {
+      "id": "s1-chem",
+      "name": "化学教室",
+      "shortName": "化学教室",
+      "building": "特別教室棟",
+      "buildingId": "special",
+      "floor": 1,
+      "category": "science",
+      "minor": false,
+      "position": {
+        "x": 2.7,
+        "y": 2.38,
+        "z": -21.97
+      },
+      "bounds": {
+        "x1": -5.704545454545453,
+        "x2": 11.102272727272727,
+        "z1": -25.755555555555556,
+        "z2": -18.177777777777777
+      }
+    },
+    {
+      "id": "s1-wcm",
+      "name": "男子トイレ(特1F)",
+      "shortName": "男子トイレ(特1F)",
+      "building": "特別教室棟",
+      "buildingId": "special",
+      "floor": 1,
+      "category": "service",
+      "minor": true,
+      "position": {
+        "x": 14.4,
+        "y": 2.38,
+        "z": -23.68
+      },
+      "bounds": {
+        "x1": 11.102272727272727,
+        "x2": 17.693181818181813,
+        "z1": -25.755555555555556,
+        "z2": -21.6
+      }
+    },
+    {
+      "id": "s1-art",
+      "name": "美術教室",
+      "shortName": "美術教室",
+      "building": "特別教室棟",
+      "buildingId": "special",
+      "floor": 1,
+      "category": "arts",
+      "minor": false,
+      "position": {
+        "x": 23.3,
+        "y": 2.38,
+        "z": -21.97
+      },
+      "bounds": {
+        "x1": 17.693181818181813,
+        "x2": 28.89772727272728,
+        "z1": -25.755555555555556,
+        "z2": -18.177777777777777
+      }
+    },
+    {
+      "id": "s1-artprep",
+      "name": "美術準備室",
+      "shortName": "美術準備",
+      "building": "特別教室棟",
+      "buildingId": "special",
+      "floor": 1,
+      "category": "arts",
+      "minor": false,
+      "position": {
+        "x": 31.53,
+        "y": 2.38,
+        "z": -21.97
+      },
+      "bounds": {
+        "x1": 28.89772727272728,
+        "x2": 34.17045454545455,
+        "z1": -25.755555555555556,
+        "z2": -18.177777777777777
+      }
+    },
+    {
+      "id": "s2-staff",
+      "name": "職員室",
+      "shortName": "職員室",
+      "building": "特別教室棟",
+      "buildingId": "special",
+      "floor": 2,
+      "category": "admin",
+      "minor": false,
+      "position": {
+        "x": -24.16,
+        "y": 5.98,
+        "z": -21.97
+      },
+      "bounds": {
+        "x1": -30.09090909090909,
+        "x2": -18.227272727272727,
+        "z1": -25.755555555555556,
+        "z2": -18.177777777777777
+      }
+    },
+    {
+      "id": "s2-career",
+      "name": "進路室",
+      "shortName": "進路室",
+      "building": "特別教室棟",
+      "buildingId": "special",
+      "floor": 2,
+      "category": "study",
+      "minor": false,
+      "position": {
+        "x": -15.1,
+        "y": 5.98,
+        "z": -21.97
+      },
+      "bounds": {
+        "x1": -18.227272727272727,
+        "x2": -11.96590909090909,
+        "z1": -25.755555555555556,
+        "z2": -18.177777777777777
+      }
+    },
+    {
+      "id": "s2-bioprep",
+      "name": "生物準備室",
+      "shortName": "生物準備",
+      "building": "特別教室棟",
+      "buildingId": "special",
+      "floor": 2,
+      "category": "science",
+      "minor": false,
+      "position": {
+        "x": -8.84,
+        "y": 5.98,
+        "z": -21.97
+      },
+      "bounds": {
+        "x1": -11.96590909090909,
+        "x2": -5.704545454545453,
+        "z1": -25.755555555555556,
+        "z2": -18.177777777777777
+      }
+    },
+    {
+      "id": "s2-bio",
+      "name": "生物教室",
+      "shortName": "生物教室",
+      "building": "特別教室棟",
+      "buildingId": "special",
+      "floor": 2,
+      "category": "science",
+      "minor": false,
+      "position": {
+        "x": 2.7,
+        "y": 5.98,
+        "z": -21.97
+      },
+      "bounds": {
+        "x1": -5.704545454545453,
+        "x2": 11.102272727272727,
+        "z1": -25.755555555555556,
+        "z2": -18.177777777777777
+      }
+    },
+    {
+      "id": "s2-wcf",
+      "name": "女子トイレ(特2F)",
+      "shortName": "女子トイレ(特2F)",
+      "building": "特別教室棟",
+      "buildingId": "special",
+      "floor": 2,
+      "category": "service",
+      "minor": true,
+      "position": {
+        "x": 14.4,
+        "y": 5.98,
+        "z": -23.68
+      },
+      "bounds": {
+        "x1": 11.102272727272727,
+        "x2": 17.693181818181813,
+        "z1": -25.755555555555556,
+        "z2": -21.6
+      }
+    },
+    {
+      "id": "s2-callig",
+      "name": "書道教室",
+      "shortName": "書道教室",
+      "building": "特別教室棟",
+      "buildingId": "special",
+      "floor": 2,
+      "category": "arts",
+      "minor": false,
+      "position": {
+        "x": 21.32,
+        "y": 5.98,
+        "z": -21.97
+      },
+      "bounds": {
+        "x1": 17.693181818181813,
+        "x2": 24.94318181818182,
+        "z1": -25.755555555555556,
+        "z2": -18.177777777777777
+      }
+    },
+    {
+      "id": "s2-socprep",
+      "name": "社会科/書道準備室",
+      "shortName": "社会/書道",
+      "building": "特別教室棟",
+      "buildingId": "special",
+      "floor": 2,
+      "category": "arts",
+      "minor": false,
+      "position": {
+        "x": 27.09,
+        "y": 5.98,
+        "z": -21.97
+      },
+      "bounds": {
+        "x1": 24.94318181818182,
+        "x2": 29.22727272727272,
+        "z1": -25.755555555555556,
+        "z2": -18.177777777777777
+      }
+    },
+    {
+      "id": "s2-civics",
+      "name": "公民科準備室",
+      "shortName": "公民準備",
+      "building": "特別教室棟",
+      "buildingId": "special",
+      "floor": 2,
+      "category": "admin",
+      "minor": false,
+      "position": {
+        "x": 31.7,
+        "y": 5.98,
+        "z": -21.97
+      },
+      "bounds": {
+        "x1": 29.22727272727272,
+        "x2": 34.17045454545455,
+        "z1": -25.755555555555556,
+        "z2": -18.177777777777777
+      }
+    },
+    {
+      "id": "s3-earthprep",
+      "name": "地学準備室",
+      "shortName": "地学準備",
+      "building": "特別教室棟",
+      "buildingId": "special",
+      "floor": 3,
+      "category": "science",
+      "minor": false,
+      "position": {
+        "x": -33.88,
+        "y": 9.58,
+        "z": -23.68
+      },
+      "bounds": {
+        "x1": -37.67045454545455,
+        "x2": -30.09090909090909,
+        "z1": -25.755555555555556,
+        "z2": -21.6
+      }
+    },
+    {
+      "id": "s3-earth",
+      "name": "地学教室",
+      "shortName": "地学教室",
+      "building": "特別教室棟",
+      "buildingId": "special",
+      "floor": 3,
+      "category": "science",
+      "minor": false,
+      "position": {
+        "x": -21.03,
+        "y": 9.58,
+        "z": -21.97
+      },
+      "bounds": {
+        "x1": -30.09090909090909,
+        "x2": -11.96590909090909,
+        "z1": -25.755555555555556,
+        "z2": -18.177777777777777
+      }
+    },
+    {
+      "id": "s3-physprep",
+      "name": "物理準備室",
+      "shortName": "物理準備",
+      "building": "特別教室棟",
+      "buildingId": "special",
+      "floor": 3,
+      "category": "science",
+      "minor": false,
+      "position": {
+        "x": -8.84,
+        "y": 9.58,
+        "z": -21.97
+      },
+      "bounds": {
+        "x1": -11.96590909090909,
+        "x2": -5.704545454545453,
+        "z1": -25.755555555555556,
+        "z2": -18.177777777777777
+      }
+    },
+    {
+      "id": "s3-physlab",
+      "name": "物理実験室",
+      "shortName": "物理実験室",
+      "building": "特別教室棟",
+      "buildingId": "special",
+      "floor": 3,
+      "category": "science",
+      "minor": false,
+      "position": {
+        "x": -0.27,
+        "y": 9.58,
+        "z": -21.97
+      },
+      "bounds": {
+        "x1": -5.704545454545453,
+        "x2": 5.170454545454547,
+        "z1": -25.755555555555556,
+        "z2": -18.177777777777777
+      }
+    },
+    {
+      "id": "s3-physlec",
+      "name": "物理講義室",
+      "shortName": "物理講義室",
+      "building": "特別教室棟",
+      "buildingId": "special",
+      "floor": 3,
+      "category": "science",
+      "minor": false,
+      "position": {
+        "x": 8.14,
+        "y": 9.58,
+        "z": -21.97
+      },
+      "bounds": {
+        "x1": 5.170454545454547,
+        "x2": 11.102272727272727,
+        "z1": -25.755555555555556,
+        "z2": -18.177777777777777
+      }
+    },
+    {
+      "id": "s3-wcm",
+      "name": "男子トイレ(特3F)",
+      "shortName": "男子トイレ(特3F)",
+      "building": "特別教室棟",
+      "buildingId": "special",
+      "floor": 3,
+      "category": "service",
+      "minor": true,
+      "position": {
+        "x": 14.4,
+        "y": 9.58,
+        "z": -23.68
+      },
+      "bounds": {
+        "x1": 11.102272727272727,
+        "x2": 17.693181818181813,
+        "z1": -25.755555555555556,
+        "z2": -21.6
+      }
+    },
+    {
+      "id": "s3-music",
+      "name": "音楽教室",
+      "shortName": "音楽教室",
+      "building": "特別教室棟",
+      "buildingId": "special",
+      "floor": 3,
+      "category": "arts",
+      "minor": false,
+      "position": {
+        "x": 23.3,
+        "y": 9.58,
+        "z": -21.97
+      },
+      "bounds": {
+        "x1": 17.693181818181813,
+        "x2": 28.89772727272728,
+        "z1": -25.755555555555556,
+        "z2": -18.177777777777777
+      }
+    },
+    {
+      "id": "s3-musicprep",
+      "name": "音楽準備室",
+      "shortName": "音楽準備",
+      "building": "特別教室棟",
+      "buildingId": "special",
+      "floor": 3,
+      "category": "arts",
+      "minor": false,
+      "position": {
+        "x": 31.53,
+        "y": 9.58,
+        "z": -21.97
+      },
+      "bounds": {
+        "x1": 28.89772727272728,
+        "x2": 34.17045454545455,
+        "z1": -25.755555555555556,
+        "z2": -18.177777777777777
+      }
+    },
+    {
+      "id": "mc1-storage",
+      "name": "倉庫(MC)",
+      "shortName": "倉庫(MC)",
+      "building": "メディアセンター",
+      "buildingId": "media",
+      "floor": 1,
+      "category": "service",
+      "minor": true,
+      "position": {
+        "x": 34.77,
+        "y": 2.38,
+        "z": 2.63
+      },
+      "bounds": {
+        "x1": 33.53947368421053,
+        "x2": 36,
+        "z1": 1.3219696969696972,
+        "z2": 3.9318181818181834
+      }
+    },
+    {
+      "id": "mc1-exhibit",
+      "name": "展示ホール",
+      "shortName": "展示ホール",
+      "building": "メディアセンター",
+      "buildingId": "media",
+      "floor": 1,
+      "category": "media",
+      "minor": false,
+      "position": {
+        "x": 39.98,
+        "y": 2.38,
+        "z": 7.09
+      },
+      "bounds": {
+        "x1": 36.28947368421053,
+        "x2": 43.671052631578945,
+        "z1": 1.22159090909091,
+        "z2": 12.96590909090909
+      }
+    },
+    {
+      "id": "mc1-tea",
+      "name": "湯茶室",
+      "shortName": "湯茶室",
+      "building": "メディアセンター",
+      "buildingId": "media",
+      "floor": 1,
+      "category": "service",
+      "minor": true,
+      "position": {
+        "x": 34.77,
+        "y": 2.38,
+        "z": 14.77
+      },
+      "bounds": {
+        "x1": 33.53947368421053,
+        "x2": 36,
+        "z1": 13.267045454545457,
+        "z2": 16.278409090909093
+      }
+    },
+    {
+      "id": "mc1-court",
+      "name": "中庭(MC)",
+      "shortName": "中庭(MC)",
+      "building": "メディアセンター",
+      "buildingId": "media",
+      "floor": 1,
+      "category": "common",
+      "minor": false,
+      "position": {
+        "x": 47.58,
+        "y": 2.38,
+        "z": 8.55
+      },
+      "bounds": {
+        "x1": 44.10526315789474,
+        "x2": 51.05263157894737,
+        "z1": 4.232954545454545,
+        "z2": 12.865530303030305
+      }
+    },
+    {
+      "id": "mc1-hall",
+      "name": "多目的ホール",
+      "shortName": "多目的ホール",
+      "building": "メディアセンター",
+      "buildingId": "media",
+      "floor": 1,
+      "category": "media",
+      "minor": false,
+      "position": {
+        "x": 53.66,
+        "y": 2.38,
+        "z": -0.18
+      },
+      "bounds": {
+        "x1": 44.10526315789474,
+        "x2": 63.210526315789465,
+        "z1": -4.299242424242424,
+        "z2": 3.9318181818181834
+      }
+    },
+    {
+      "id": "mc1-speaker",
+      "name": "講師控室",
+      "shortName": "講師控室",
+      "building": "メディアセンター",
+      "buildingId": "media",
+      "floor": 1,
+      "category": "admin",
+      "minor": false,
+      "position": {
+        "x": 59.45,
+        "y": 2.38,
+        "z": 5.94
+      },
+      "bounds": {
+        "x1": 55.684210526315795,
+        "x2": 63.210526315789465,
+        "z1": 4.132575757575758,
+        "z2": 7.746212121212121
+      }
+    },
+    {
+      "id": "mc1-elec",
+      "name": "電気室",
+      "shortName": "電気室",
+      "building": "メディアセンター",
+      "buildingId": "media",
+      "floor": 1,
+      "category": "service",
+      "minor": false,
+      "position": {
+        "x": 59.45,
+        "y": 2.38,
+        "z": 10.26
+      },
+      "bounds": {
+        "x1": 55.684210526315795,
+        "x2": 63.210526315789465,
+        "z1": 7.746212121212121,
+        "z2": 12.765151515151516
+      }
+    },
+    {
+      "id": "mc1-ev",
+      "name": "EV(1F)",
+      "shortName": "EV(1F)",
+      "building": "メディアセンター",
+      "buildingId": "media",
+      "floor": 1,
+      "category": "service",
+      "minor": true,
+      "position": {
+        "x": 57.13,
+        "y": 2.38,
+        "z": 14.57
+      },
+      "bounds": {
+        "x1": 55.684210526315795,
+        "x2": 58.578947368421055,
+        "z1": 13.066287878787882,
+        "z2": 16.077651515151516
+      }
+    },
+    {
+      "id": "mc1-wcf",
+      "name": "女子トイレ(MC1F)",
+      "shortName": "女子トイレ(MC1F)",
+      "building": "メディアセンター",
+      "buildingId": "media",
+      "floor": 1,
+      "category": "service",
+      "minor": true,
+      "position": {
+        "x": 60.89,
+        "y": 2.38,
+        "z": 14.57
+      },
+      "bounds": {
+        "x1": 58.578947368421055,
+        "x2": 63.210526315789465,
+        "z1": 13.066287878787882,
+        "z2": 16.077651515151516
+      }
+    },
+    {
+      "id": "mc1-ent",
+      "name": "玄関(MC)",
+      "shortName": "玄関(MC)",
+      "building": "メディアセンター",
+      "buildingId": "media",
+      "floor": 1,
+      "category": "common",
+      "minor": false,
+      "position": {
+        "x": 47.07,
+        "y": 2.38,
+        "z": 19.89
+      },
+      "bounds": {
+        "x1": 44.10526315789474,
+        "x2": 50.039473684210535,
+        "z1": 18.185606060606066,
+        "z2": 21.59848484848485
+      }
+    },
+    {
+      "id": "mc1-wcm",
+      "name": "男子トイレ(MC1F)",
+      "shortName": "男子トイレ(MC1F)",
+      "building": "メディアセンター",
+      "buildingId": "media",
+      "floor": 1,
+      "category": "service",
+      "minor": true,
+      "position": {
+        "x": 56.99,
+        "y": 2.38,
+        "z": 19.84
+      },
+      "bounds": {
+        "x1": 55.25,
+        "x2": 58.72368421052632,
+        "z1": 18.185606060606066,
+        "z2": 21.498106060606062
+      }
+    },
+    {
+      "id": "mc1-wcbf",
+      "name": "バリアフリートイレ",
+      "shortName": "バリアフリートイレ",
+      "building": "メディアセンター",
+      "buildingId": "media",
+      "floor": 1,
+      "category": "service",
+      "minor": true,
+      "position": {
+        "x": 60.46,
+        "y": 2.38,
+        "z": 19.84
+      },
+      "bounds": {
+        "x1": 58.72368421052632,
+        "x2": 62.19736842105263,
+        "z1": 18.185606060606066,
+        "z2": 21.498106060606062
+      }
+    },
+    {
+      "id": "mc2-terrace",
+      "name": "テラス(2F)",
+      "shortName": "テラス(2F)",
+      "building": "メディアセンター",
+      "buildingId": "media",
+      "floor": 2,
+      "category": "common",
+      "minor": false,
+      "position": {
+        "x": 53.66,
+        "y": 5.98,
+        "z": -2.94
+      },
+      "bounds": {
+        "x1": 44.10526315789474,
+        "x2": 63.210526315789465,
+        "z1": -4.299242424242424,
+        "z2": -1.5890151515151514
+      }
+    },
+    {
+      "id": "mc2-library",
+      "name": "授業研究室（図書室）",
+      "shortName": "図書室",
+      "building": "メディアセンター",
+      "buildingId": "media",
+      "floor": 2,
+      "category": "media",
+      "minor": false,
+      "position": {
+        "x": 49.75,
+        "y": 5.98,
+        "z": 1.27
+      },
+      "bounds": {
+        "x1": 36.28947368421053,
+        "x2": 63.210526315789465,
+        "z1": -1.3882575757575752,
+        "z2": 3.9318181818181834
+      }
+    },
+    {
+      "id": "mc2-stacks",
+      "name": "書庫",
+      "shortName": "書庫",
+      "building": "メディアセンター",
+      "buildingId": "media",
+      "floor": 2,
+      "category": "media",
+      "minor": false,
+      "position": {
+        "x": 39.98,
+        "y": 5.98,
+        "z": 8.55
+      },
+      "bounds": {
+        "x1": 36.28947368421053,
+        "x2": 43.671052631578945,
+        "z1": 4.132575757575758,
+        "z2": 12.96590909090909
+      }
+    },
+    {
+      "id": "mc2-atrium",
+      "name": "吹き抜け(2F)",
+      "shortName": "吹き抜け(2F)",
+      "building": "メディアセンター",
+      "buildingId": "media",
+      "floor": 2,
+      "category": "common",
+      "minor": false,
+      "position": {
+        "x": 47.58,
+        "y": 5.98,
+        "z": 8.55
+      },
+      "bounds": {
+        "x1": 44.10526315789474,
+        "x2": 51.05263157894737,
+        "z1": 4.232954545454545,
+        "z2": 12.865530303030305
+      }
+    },
+    {
+      "id": "mc2-research",
+      "name": "研究部",
+      "shortName": "研究部",
+      "building": "メディアセンター",
+      "buildingId": "media",
+      "floor": 2,
+      "category": "admin",
+      "minor": false,
+      "position": {
+        "x": 60.17,
+        "y": 5.98,
+        "z": 7.34
+      },
+      "bounds": {
+        "x1": 57.131578947368425,
+        "x2": 63.210526315789465,
+        "z1": 4.132575757575758,
+        "z2": 10.556818181818183
+      }
+    },
+    {
+      "id": "mc2-edit",
+      "name": "教材編集室",
+      "shortName": "教材編集室",
+      "building": "メディアセンター",
+      "buildingId": "media",
+      "floor": 2,
+      "category": "admin",
+      "minor": false,
+      "position": {
+        "x": 60.89,
+        "y": 5.98,
+        "z": 14.27
+      },
+      "bounds": {
+        "x1": 58.578947368421055,
+        "x2": 63.210526315789465,
+        "z1": 10.757575757575758,
+        "z2": 17.78409090909091
+      }
+    },
+    {
+      "id": "mc2-ev",
+      "name": "EV(2F)",
+      "shortName": "EV(2F)",
+      "building": "メディアセンター",
+      "buildingId": "media",
+      "floor": 2,
+      "category": "service",
+      "minor": true,
+      "position": {
+        "x": 57.13,
+        "y": 5.98,
+        "z": 14.57
+      },
+      "bounds": {
+        "x1": 55.684210526315795,
+        "x2": 58.578947368421055,
+        "z1": 12.162878787878793,
+        "z2": 16.981060606060606
+      }
+    },
+    {
+      "id": "mc2-wc",
+      "name": "トイレ(MC2F)",
+      "shortName": "トイレ(MC2F)",
+      "building": "メディアセンター",
+      "buildingId": "media",
+      "floor": 2,
+      "category": "service",
+      "minor": true,
+      "position": {
+        "x": 58.72,
+        "y": 5.98,
+        "z": 19.84
+      },
+      "bounds": {
+        "x1": 55.25,
+        "x2": 62.19736842105263,
+        "z1": 18.185606060606066,
+        "z2": 21.498106060606062
+      }
+    },
+    {
+      "id": "mc3-pc",
+      "name": "コンピュータ教室",
+      "shortName": "PC教室",
+      "building": "メディアセンター",
+      "buildingId": "media",
+      "floor": 3,
+      "category": "science",
+      "minor": false,
+      "position": {
+        "x": 39.98,
+        "y": 9.58,
+        "z": 4.03
+      },
+      "bounds": {
+        "x1": 36.28947368421053,
+        "x2": 43.671052631578945,
+        "z1": -1.2878787878787872,
+        "z2": 9.35227272727273
+      }
+    },
+    {
+      "id": "mc3-ll",
+      "name": "LL視聴覚/情報科準備室",
+      "shortName": "LL/情報準備",
+      "building": "メディアセンター",
+      "buildingId": "media",
+      "floor": 3,
+      "category": "science",
+      "minor": false,
+      "position": {
+        "x": 39.98,
+        "y": 9.58,
+        "z": 11.36
+      },
+      "bounds": {
+        "x1": 36.28947368421053,
+        "x2": 43.671052631578945,
+        "z1": 9.553030303030305,
+        "z2": 13.166666666666671
+      }
+    },
+    {
+      "id": "mc3-roof",
+      "name": "屋上テラス",
+      "shortName": "屋上テラス",
+      "building": "メディアセンター",
+      "buildingId": "media",
+      "floor": 3,
+      "category": "common",
+      "minor": false,
+      "position": {
+        "x": 48.74,
+        "y": 9.58,
+        "z": 1.32
+      },
+      "bounds": {
+        "x1": 44.10526315789474,
+        "x2": 53.368421052631575,
+        "z1": -1.2878787878787872,
+        "z2": 3.9318181818181834
+      }
+    },
+    {
+      "id": "mc3-atrium",
+      "name": "吹き抜け(3F)",
+      "shortName": "吹き抜け(3F)",
+      "building": "メディアセンター",
+      "buildingId": "media",
+      "floor": 3,
+      "category": "common",
+      "minor": false,
+      "position": {
+        "x": 47.58,
+        "y": 9.58,
+        "z": 8.55
+      },
+      "bounds": {
+        "x1": 44.10526315789474,
+        "x2": 51.05263157894737,
+        "z1": 4.232954545454545,
+        "z2": 12.865530303030305
+      }
+    },
+    {
+      "id": "mc3-hall",
+      "name": "ホール(3F)",
+      "shortName": "ホール(3F)",
+      "building": "メディアセンター",
+      "buildingId": "media",
+      "floor": 3,
+      "category": "common",
+      "minor": false,
+      "position": {
+        "x": 49.17,
+        "y": 9.58,
+        "z": 15.68
+      },
+      "bounds": {
+        "x1": 42.94736842105263,
+        "x2": 55.39473684210526,
+        "z1": 13.56818181818182,
+        "z2": 17.78409090909091
+      }
+    },
+    {
+      "id": "mc3-mp",
+      "name": "MPルーム",
+      "shortName": "MPルーム",
+      "building": "メディアセンター",
+      "buildingId": "media",
+      "floor": 3,
+      "category": "media",
+      "minor": false,
+      "position": {
+        "x": 58.58,
+        "y": 9.58,
+        "z": 4.53
+      },
+      "bounds": {
+        "x1": 53.94736842105263,
+        "x2": 63.210526315789465,
+        "z1": -1.2878787878787872,
+        "z2": 10.356060606060609
+      }
+    },
+    {
+      "id": "mc3-math",
+      "name": "数学科準備室",
+      "shortName": "数学準備",
+      "building": "メディアセンター",
+      "buildingId": "media",
+      "floor": 3,
+      "category": "admin",
+      "minor": false,
+      "position": {
+        "x": 60.89,
+        "y": 9.58,
+        "z": 14.17
+      },
+      "bounds": {
+        "x1": 58.578947368421055,
+        "x2": 63.210526315789465,
+        "z1": 10.556818181818183,
+        "z2": 17.78409090909091
+      }
+    },
+    {
+      "id": "mc3-ev",
+      "name": "EV(3F)",
+      "shortName": "EV(3F)",
+      "building": "メディアセンター",
+      "buildingId": "media",
+      "floor": 3,
+      "category": "service",
+      "minor": true,
+      "position": {
+        "x": 57.13,
+        "y": 9.58,
+        "z": 14.57
+      },
+      "bounds": {
+        "x1": 55.684210526315795,
+        "x2": 58.578947368421055,
+        "z1": 12.162878787878793,
+        "z2": 16.981060606060606
+      }
+    },
+    {
+      "id": "mc3-wc",
+      "name": "トイレ(MC3F)",
+      "shortName": "トイレ(MC3F)",
+      "building": "メディアセンター",
+      "buildingId": "media",
+      "floor": 3,
+      "category": "service",
+      "minor": true,
+      "position": {
+        "x": 58.72,
+        "y": 9.58,
+        "z": 19.84
+      },
+      "bounds": {
+        "x1": 55.25,
+        "x2": 62.19736842105263,
+        "z1": 18.185606060606066,
+        "z2": 21.498106060606062
+      }
+    },
+    {
+      "id": "ext-gym",
+      "name": "体育館",
+      "shortName": "体育館",
+      "building": "体育・屋外",
+      "buildingId": "campus",
+      "floor": "all",
+      "category": "campus",
+      "minor": false,
+      "position": {
+        "x": 13,
+        "y": 9.5,
+        "z": -90.9
+      },
+      "bounds": {
+        "x1": -0.8,
+        "x2": 26.8,
+        "z1": -108.4,
+        "z2": -73.4
+      }
+    },
+    {
+      "id": "ext-volley",
+      "name": "バレーコート",
+      "shortName": "バレーコート",
+      "building": "体育・屋外",
+      "buildingId": "campus",
+      "floor": "all",
+      "category": "campus",
+      "minor": false,
+      "position": {
+        "x": 15.5,
+        "y": 3.5,
+        "z": -53.5
+      },
+      "bounds": {
+        "x1": -3,
+        "x2": 34,
+        "z1": -71,
+        "z2": -36
+      }
+    },
+    {
+      "id": "ext-tennis",
+      "name": "テニスコート",
+      "shortName": "テニスコート",
+      "building": "体育・屋外",
+      "buildingId": "campus",
+      "floor": "all",
+      "category": "campus",
+      "minor": false,
+      "position": {
+        "x": 45.75,
+        "y": 3.5,
+        "z": -91.5
+      },
+      "bounds": {
+        "x1": 31.5,
+        "x2": 60,
+        "z1": -108,
+        "z2": -75
+      }
+    },
+    {
+      "id": "ext-training",
+      "name": "トレーニングルーム",
+      "shortName": "トレーニングルーム",
+      "building": "体育・屋外",
+      "buildingId": "campus",
+      "floor": "all",
+      "category": "campus",
+      "minor": false,
+      "position": {
+        "x": 46.25,
+        "y": 5,
+        "z": -62.75
+      },
+      "bounds": {
+        "x1": 38,
+        "x2": 54.5,
+        "z1": -67.5,
+        "z2": -58
+      }
+    },
+    {
+      "id": "ext-dojo",
+      "name": "格技室",
+      "shortName": "格技室",
+      "building": "体育・屋外",
+      "buildingId": "campus",
+      "floor": "all",
+      "category": "campus",
+      "minor": false,
+      "position": {
+        "x": 46.25,
+        "y": 5.5,
+        "z": -46.75
+      },
+      "bounds": {
+        "x1": 38,
+        "x2": 54.5,
+        "z1": -54.5,
+        "z2": -39
+      }
+    },
+    {
+      "id": "ext-ground",
+      "name": "運動場（グラウンド）",
+      "shortName": "運動場（グラウンド）",
+      "building": "体育・屋外",
+      "buildingId": "campus",
+      "floor": "all",
+      "category": "campus",
+      "minor": false,
+      "position": {
+        "x": -134,
+        "y": 3.5,
+        "z": 27.5
+      },
+      "bounds": {
+        "x1": -201,
+        "x2": -67,
+        "z1": -26,
+        "z2": 81
+      }
+    },
+    {
+      "id": "ext-dome",
+      "name": "天体観測ドーム（天文台）",
+      "shortName": "天体観測ドーム（天文台）",
+      "building": "体育・屋外",
+      "buildingId": "campus",
+      "floor": "all",
+      "category": "science",
+      "minor": false,
+      "position": {
+        "x": -22.2,
+        "y": 15,
+        "z": -20.5
+      },
+      "bounds": {
+        "x1": -25.8,
+        "x2": -18.6,
+        "z1": -24,
+        "z2": -17
+      }
+    },
+    {
+      "id": "ext-courtyard",
+      "name": "中庭（ロの字中庭）",
+      "shortName": "中庭（ロの字中庭）",
+      "building": "体育・屋外",
+      "buildingId": "campus",
+      "floor": "all",
+      "category": "campus",
+      "minor": false,
+      "position": {
+        "x": -10.8,
+        "y": 3.5,
+        "z": -0.25
+      },
+      "bounds": {
+        "x1": -33.6,
+        "x2": 12,
+        "z1": -15,
+        "z2": 14.5
+      }
+    },
+    {
+      "id": "ext-garden",
+      "name": "庭園",
+      "shortName": "庭園",
+      "building": "体育・屋外",
+      "buildingId": "campus",
+      "floor": "all",
+      "category": "campus",
+      "minor": false,
+      "position": {
+        "x": 9,
+        "y": 3.5,
+        "z": 36.5
+      },
+      "bounds": {
+        "x1": -10,
+        "x2": 28,
+        "z1": 28,
+        "z2": 45
+      }
+    },
+    {
+      "id": "ext-rotary",
+      "name": "正門・ロータリー",
+      "shortName": "正門・ロータリー",
+      "building": "体育・屋外",
+      "buildingId": "campus",
+      "floor": "all",
+      "category": "campus",
+      "minor": false,
+      "position": {
+        "x": -30.5,
+        "y": 3.5,
+        "z": 53.5
+      },
+      "bounds": {
+        "x1": -44,
+        "x2": -17,
+        "z1": 29,
+        "z2": 78
+      }
+    }
+  ]
+}

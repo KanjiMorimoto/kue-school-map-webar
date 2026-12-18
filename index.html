@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>京都教育大学附属高等学校 WebAR校内マップ</title>
+  <meta name="description" content="学校パンフレットをマーカーにして立体校内マップを表示するWebARアプリ" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23c0725b'/%3E%3Cstop offset='52%25' stop-color='%2381629c'/%3E%3Cstop offset='100%25' stop-color='%234b6cb7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-size='25' font-weight='700' fill='%23ffffff' font-family='sans-serif'%3E%E4%BA%AC%E6%95%99%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+        "mindar-image-three": "https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- AR Camera & Three.js Mount -->
+  <div id="ar-container" aria-label="WebARカメラビュー"></div>
+
+  <!-- Start Screen (shown before camera launches) -->
+  <main id="start-screen" class="start-screen">
+    <div class="start-card">
+      <div class="school-emblem" aria-hidden="true">京教</div>
+      <p class="school-sub">KYOTO UNIV. OF EDUCATION SENIOR HIGH SCHOOL</p>
+      <h1 class="school-title">京都教育大学附属高等学校</h1>
+      <p class="app-subtitle">WebAR 校内マップ</p>
+
+      <div class="start-guide">
+        <p>カメラを起動して<strong>学校パンフレット</strong>をかざすと、校舎の3Dマップが立体的に浮かび上がります。</p>
+        <ul>
+          <li><strong>階数切替</strong>：全体 / 1F〜4F を瞬時に表示切替</li>
+          <li><strong>教室名表示</strong>：選択中の階の教室名を3Dラベル表示</li>
+          <li><strong>サイズ変更</strong>：小・中・大で用途に合わせて拡大縮小</li>
+        </ul>
+      </div>
+
+      <button id="btn-start-ar" class="start-btn" type="button">
+        ARを起動する
+      </button>
+
+      <p id="start-status" class="start-status" role="status" aria-live="polite"></p>
+      <p class="start-note">※ カメラへのアクセス許可が必要です（HTTPS環境対応）</p>
+    </div>
+  </main>
+
+  <!-- Top Status Bar (visible during AR session) -->
+  <header id="ar-topbar" class="ar-topbar hidden">
+    <div class="topbar-badge">
+      <span id="tracking-dot" class="tracking-dot"></span>
+      <span id="tracking-text">パンフレットを探しています…</span>
+    </div>
+    <button id="btn-stop-ar" class="stop-btn" type="button" aria-label="ARを終了">終了</button>
+  </header>
+
+  <!-- Scanning Reticle Hint (hidden once target is detected) -->
+  <div id="scan-overlay" class="scan-overlay hidden" aria-hidden="true">
+    <div class="scan-frame">
+      <span class="corner tl"></span>
+      <span class="corner tr"></span>
+      <span class="corner bl"></span>
+      <span class="corner br"></span>
+    </div>
+    <p class="scan-caption">学校パンフレットを枠内に映してください</p>
+  </div>
+
+  <!-- Bottom Mobile-Friendly Overlay UI -->
+  <section id="ar-controls" class="ar-controls hidden" aria-label="校内マップ操作パネル">
+    <!-- Row 1: Floor Selector -->
+    <div class="control-row">
+      <div class="segmented-group floor-group" role="tablist" aria-label="階数切り替え">
+        <button class="seg-btn active" type="button" data-floor="all">全体</button>
+        <button class="seg-btn" type="button" data-floor="1">1F</button>
+        <button class="seg-btn" type="button" data-floor="2">2F</button>
+        <button class="seg-btn" type="button" data-floor="3">3F</button>
+        <button class="seg-btn" type="button" data-floor="4">4F</button>
+      </div>
+    </div>
+
+    <!-- Row 2: Room Labels Toggle & Scale Selector -->
+    <div class="control-row split-row">
+      <button id="btn-toggle-labels" class="toggle-btn active" type="button" aria-pressed="true">
+        教室名: ON
+      </button>
+
+      <div class="scale-wrap" aria-label="サイズ変更">
+        <span class="scale-label">サイズ</span>
+        <div class="segmented-group scale-group">
+          <button class="seg-btn" type="button" data-scale="small">小</button>
+          <button class="seg-btn active" type="button" data-scale="medium">中</button>
+          <button class="seg-btn" type="button" data-scale="large">大</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Error / Missing Asset Toast -->
+  <div id="error-toast" class="error-toast hidden" role="alert"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
