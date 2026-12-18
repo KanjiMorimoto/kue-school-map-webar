@@ -15,11 +15,12 @@ const ASSETS = {
 const HEIGHT_EXAGGERATION = 1.75;   // 建物の高さを1.75倍に誇張してジオラマ感を強調
 const PEDESTAL_HEIGHT = 11.0;       // パンフレットから浮かび上がる厚みのある台座（m換算）
 
-// Scale presets relative to marker width (~4x larger for bold tabletop diorama presence)
+// Scale presets relative to marker width (A4 portrait = 1.00 wide x 1.414 tall)
+// After 90° rotation, campus aspect (291m x 209m ≈ 1.39) matches A4 portrait almost 1:1
 const SCALE_PRESETS = {
-  small: 2.8,    // パンフレット上で見やすいコンパクトサイズ
-  medium: 4.5,   // 標準表示（机の上からどーんと立体的に広がるサイズ）
-  large: 6.2     // 机いっぱいに広がる大迫力サイズ
+  small: 0.98,   // A4の約7割にすっきり収まるコンパクトサイズ
+  medium: 1.38,  // A4縦パンフレットいっぱい（約100%）に広がる標準サイズ
+  large: 2.05    // A4よりひと回り大きく机上へ広がる拡大サイズ
 };
 
 // Frame-rate independent smoothing speed (higher = snappier; bridges 20-30Hz CV into smooth 60fps)
@@ -61,7 +62,7 @@ let showRoomLabels = false;   // 初期状態はOFF（全体表示時は主要�
 let currentScaleKey = 'medium';
 
 let dioramaWorldRoot = null;  // Smooth 60fps world-space follower of MindAR's anchor.group
-let mapAnchorPivot = null;    // Handles rotation, pop-up & user scale inside dioramaWorldRoot
+let mapAnchorPivot = null;    // Handles Z-up alignment, pop-up & user scale inside dioramaWorldRoot
 let modelOffsetGroup = null;  // Centers the GLB, pedestal & labels in campus meter coords
 let mainDirLight = null;
 let baseNormalizeScale = 0.0035;
@@ -126,15 +127,15 @@ function easeOutBack(t) {
 
 function fitShadowFrustumToScale(userScale) {
   if (!mainDirLight) return;
-  const bound = Math.max(1.2, userScale * 0.62);
-  mainDirLight.position.set(bound * 0.85, -bound * 0.95, bound * 1.65);
+  const bound = Math.max(0.85, userScale * 0.68);
+  mainDirLight.position.set(bound * 0.9, -bound * 0.95, bound * 1.75);
   const cam = mainDirLight.shadow.camera;
   cam.left = -bound;
   cam.right = bound;
   cam.top = bound;
   cam.bottom = -bound;
-  cam.near = 0.2;
-  cam.far = bound * 4.5;
+  cam.near = 0.15;
+  cam.far = bound * 4.8;
   cam.updateProjectionMatrix();
 }
 
@@ -205,8 +206,8 @@ function createBillboardSprite(text, { isBuilding = false, isMajor = false, acce
   });
 
   const sprite = new THREE.Sprite(material);
-  // Compact world sizes in campus meters so labels don't overlap even at 4x scale
-  const worldH = isMajor ? 5.2 : (isBuilding ? 4.2 : 2.9);
+  // Compact world sizes tuned for A4 portrait scale (medium = 1.38)
+  const worldH = isMajor ? 6.2 : (isBuilding ? 5.0 : 3.5);
   const worldW = worldH * (w / h);
   sprite.scale.set(worldW, worldH, 1);
   sprite.renderOrder = isMajor ? 14 : (isBuilding ? 12 : 10);
@@ -449,15 +450,21 @@ async function loadCampusAssets() {
   buildLabelsFromRoomsJson(roomsData);
   modelOffsetGroup.add(labelsGroup);
 
-  // Anchor pivot: rotates Y-up model (+Y) straight up (+Z) out of horizontal brochure,
-  // with South / Main Entrance (+Z in campus coords) facing cleanly toward the viewer (-Y on brochure)
+  // Yaw group: rotate campus 90° around vertical axis so the long East-West campus axis
+  // aligns with a portrait A4 pamphlet (tall buildings on upper side, open sports ground in front)
+  const mapYawGroup = new THREE.Group();
+  mapYawGroup.name = 'CampusPortraitYaw';
+  mapYawGroup.rotation.y = Math.PI / 2;
+  mapYawGroup.add(modelOffsetGroup);
+
+  // Anchor pivot: stands Y-up diorama straight UP (+Z) from the top face of the portrait brochure
   mapAnchorPivot = new THREE.Group();
   mapAnchorPivot.name = 'CampusAnchorPivot';
   mapAnchorPivot.rotation.set(Math.PI / 2, 0, 0);
   mapAnchorPivot.position.set(0, 0, 0);
   const s = baseNormalizeScale * currentUserScale;
   mapAnchorPivot.scale.set(s, s, s);
-  mapAnchorPivot.add(modelOffsetGroup);
+  mapAnchorPivot.add(mapYawGroup);
 
   applyFloorVisibility();
   return mapAnchorPivot;
