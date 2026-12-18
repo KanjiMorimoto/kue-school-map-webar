@@ -11,12 +11,24 @@ const ASSETS = {
   targets: './targets.mind'
 };
 
+// Diorama exaggeration & pedestal dimensions (in campus meter space)
+const HEIGHT_EXAGGERATION = 1.75;   // 建物の高さを1.75倍に誇張してジオラマ感を強調
+const PEDESTAL_HEIGHT = 11.0;       // パンフレットから浮かび上がる厚みのある台座（m換算）
+
 // Scale presets relative to marker width (= 1.0 unit in MindAR image tracking)
 const SCALE_PRESETS = {
-  small: 0.72,   // パンフレット上でコンパクトに表示
-  medium: 1.05,  // 標準表示
-  large: 1.65    // 机を囲んで作戦会議する時の拡大表示
+  small: 0.82,   // パンフレット上にコンパクトに収まるサイズ
+  medium: 1.15,  // 標準表示（見栄えと扱いやすさのバランス）
+  large: 1.48    // 机いっぱいに広がりつつスマホ画面からはみ出しにくいサイズ
 };
+
+// Major landmark buildings shown cleanly even when 教室名 is OFF in 「全体」 view
+const MAJOR_LANDMARKS = new Map([
+  ['bldg-main', '本館'],
+  ['bldg-media', 'メディアセンター'],
+  ['bldg-gym', '体育館'],
+  ['bldg-ground', '運動場']
+]);
 
 // ============================================================================
 // DOM References
@@ -41,14 +53,19 @@ let mindarThree = null;
 let arRunning = false;
 
 let currentFloor = 'all';     // 'all' | '1' | '2' | '3' | '4'
-let showRoomLabels = true;
+let showRoomLabels = false;   // 初期状態はOFF（全体表示時は主要棟名のみ表示して建物を主役に）
 let currentScaleKey = 'medium';
 
-let mapAnchorPivot = null;    // Placed directly on anchor (handles rotation & user scale)
-let modelOffsetGroup = null;  // Centers the GLB + labels in original campus meter coords
-let baseNormalizeScale = 0.006;
+let mapAnchorPivot = null;    // Placed directly on anchor (handles rotation, pop-up & scale)
+let modelOffsetGroup = null;  // Centers the GLB, pedestal & labels in campus meter coords
+let baseNormalizeScale = 0.0035;
 let targetUserScale = SCALE_PRESETS.medium;
 let currentUserScale = SCALE_PRESETS.medium;
+
+// Pop-up entrance animation state
+let popAnim = null;           // { start: number, duration: number }
+let lastTargetLostAt = 0;
+let hasSeenTargetOnce = false;
 
 const namedGroups = {
   Ground: null,
@@ -60,6 +77,7 @@ const namedGroups = {
 };
 
 let roomsData = null;
+const majorLandmarkSprites = [];
 const labelSpritesByFloor = {
   all: [],
   1: [],
@@ -71,7 +89,7 @@ const labelsGroup = new THREE.Group();
 labelsGroup.name = 'RoomLabels';
 
 // ============================================================================
-// Helper: Toast & Status
+// Helpers: Toast, Status & Easing
 // ============================================================================
 let toastTimer = null;
 function showError(msg) {
@@ -86,22 +104,38 @@ function setStartStatus(msg, isError = false) {
   startStatus.classList.toggle('error', isError);
 }
 
+// Back-out easing: springs up from below with a crisp diorama bounce
+function easeOutBack(t) {
+  const c1 = 1.70158;
+  const c3 = c1 + 1;
+  return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+}
+
+function triggerPopUpAnimation() {
+  popAnim = { start: performance.now(), duration: 560 };
+  if (mapAnchorPivot) {
+    const s = baseNormalizeScale * currentUserScale * 0.06;
+    mapAnchorPivot.scale.set(s, s, s);
+    mapAnchorPivot.position.set(0, 0, -0.04);
+  }
+}
+
 // ============================================================================
-// Helper: CanvasTexture Billboard Labels
+// Helper: Compact CanvasTexture Billboard Labels
 // ============================================================================
-function createBillboardSprite(text, { isBuilding = false, accentColor = '#2563eb' } = {}) {
+function createBillboardSprite(text, { isBuilding = false, isMajor = false, accentColor = '#2563eb' } = {}) {
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
 
-  const fontSize = isBuilding ? 34 : 28;
+  const fontSize = isMajor ? 30 : (isBuilding ? 26 : 24);
   const font = `700 ${fontSize}px -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif`;
   ctx.font = font;
   const textW = Math.ceil(ctx.measureText(text).width);
 
-  const padX = isBuilding ? 28 : 20;
-  const dotSpace = isBuilding ? 22 : 0;
-  const w = Math.max(96, textW + padX * 2 + dotSpace);
-  const h = isBuilding ? 66 : 54;
+  const padX = isBuilding ? 20 : 14;
+  const dotSpace = isBuilding ? 18 : 0;
+  const w = Math.max(76, textW + padX * 2 + dotSpace);
+  const h = isMajor ? 54 : (isBuilding ? 48 : 44);
 
   canvas.width = w;
   canvas.height = h;
@@ -109,18 +143,18 @@ function createBillboardSprite(text, { isBuilding = false, accentColor = '#2563e
   const r = h / 2;
   ctx.clearRect(0, 0, w, h);
 
-  // Rounded pill background
+  // Compact rounded pill background
   ctx.beginPath();
   ctx.roundRect(3, 3, w - 6, h - 6, r - 3);
-  ctx.fillStyle = isBuilding ? 'rgba(15, 23, 42, 0.88)' : 'rgba(255, 255, 255, 0.94)';
+  ctx.fillStyle = isBuilding ? 'rgba(15, 23, 42, 0.84)' : 'rgba(255, 255, 255, 0.92)';
   ctx.fill();
-  ctx.lineWidth = isBuilding ? 3.5 : 3;
-  ctx.strokeStyle = isBuilding ? 'rgba(255, 255, 255, 0.72)' : 'rgba(37, 99, 235, 0.72)';
+  ctx.lineWidth = isBuilding ? 3 : 2.5;
+  ctx.strokeStyle = isBuilding ? 'rgba(255, 255, 255, 0.78)' : 'rgba(37, 99, 235, 0.72)';
   ctx.stroke();
 
   if (isBuilding) {
     ctx.beginPath();
-    ctx.arc(padX + 6, h / 2, 8, 0, Math.PI * 2);
+    ctx.arc(padX + 4, h / 2, 6.5, 0, Math.PI * 2);
     ctx.fillStyle = accentColor;
     ctx.fill();
   }
@@ -144,28 +178,42 @@ function createBillboardSprite(text, { isBuilding = false, accentColor = '#2563e
   });
 
   const sprite = new THREE.Sprite(material);
-  // Size in campus meters (scaled for 1:1 true-meter campus ~282m wide)
-  const worldH = isBuilding ? 9.2 : 5.4;
+  // Compact world sizes in campus meters so labels don't overlap on the brochure
+  const worldH = isMajor ? 6.2 : (isBuilding ? 5.0 : 3.4);
   const worldW = worldH * (w / h);
   sprite.scale.set(worldW, worldH, 1);
-  sprite.renderOrder = isBuilding ? 12 : 10;
+  sprite.renderOrder = isMajor ? 14 : (isBuilding ? 12 : 10);
   return sprite;
 }
 
 function buildLabelsFromRoomsJson(data) {
   if (!data) return;
 
-  // Building-level labels for 「全体」 view
+  // Building-level labels for 「全体」 view (compact major landmarks + full set)
   if (Array.isArray(data.buildings)) {
     data.buildings.forEach((b) => {
       if (!b.position) return;
-      const sprite = createBillboardSprite(b.name, {
+      const yPos = b.position.y * HEIGHT_EXAGGERATION + 3.2;
+
+      if (MAJOR_LANDMARKS.has(b.id)) {
+        const majorSprite = createBillboardSprite(MAJOR_LANDMARKS.get(b.id), {
+          isBuilding: true,
+          isMajor: true,
+          accentColor: b.color || '#3b82f6'
+        });
+        majorSprite.position.set(b.position.x, yPos, b.position.z);
+        labelsGroup.add(majorSprite);
+        majorLandmarkSprites.push(majorSprite);
+      }
+
+      const fullSprite = createBillboardSprite(b.name, {
         isBuilding: true,
+        isMajor: false,
         accentColor: b.color || '#3b82f6'
       });
-      sprite.position.set(b.position.x, b.position.y + 1.5, b.position.z);
-      labelsGroup.add(sprite);
-      labelSpritesByFloor.all.push(sprite);
+      fullSprite.position.set(b.position.x, yPos, b.position.z);
+      labelsGroup.add(fullSprite);
+      labelSpritesByFloor.all.push(fullSprite);
     });
   }
 
@@ -174,16 +222,108 @@ function buildLabelsFromRoomsJson(data) {
     data.rooms.forEach((room) => {
       const f = Number(room.floor);
       if (![1, 2, 3, 4].includes(f) || !room.position) return;
-      // Keep AR view uncluttered by skipping minor utility closets/toilets unless desired
       if (room.minor) return;
 
       const labelText = room.shortName || room.name;
       const sprite = createBillboardSprite(labelText, { isBuilding: false });
-      sprite.position.set(room.position.x, room.position.y + 0.8, room.position.z);
+      sprite.position.set(
+        room.position.x,
+        room.position.y * HEIGHT_EXAGGERATION + 1.4,
+        room.position.z
+      );
       labelsGroup.add(sprite);
       labelSpritesByFloor[f].push(sprite);
     });
   }
+}
+
+// ============================================================================
+// Diorama Pedestal Base (Thick Architectural Model Plinth)
+// ============================================================================
+function createDioramaPedestal(centerX, centerZ, width, depth) {
+  const group = new THREE.Group();
+  group.name = 'DioramaPedestal';
+
+  // Upper crisp ivory/stone bevel rim directly supporting the ground surface
+  const rimH = 2.4;
+  const rimGeo = new THREE.BoxGeometry(width + 5.0, rimH, depth + 5.0);
+  const rimMat = new THREE.MeshStandardMaterial({
+    color: 0xe2e8f0,
+    roughness: 0.72,
+    metalness: 0.04
+  });
+  const rimMesh = new THREE.Mesh(rimGeo, rimMat);
+  rimMesh.position.set(centerX, -rimH / 2 - 0.06, centerZ);
+  rimMesh.castShadow = true;
+  rimMesh.receiveShadow = true;
+  group.add(rimMesh);
+
+  // Main thick architectural slate-navy plinth lifting the diorama above the brochure
+  const bodyH = PEDESTAL_HEIGHT - rimH;
+  const bodyGeo = new THREE.BoxGeometry(width + 9.0, bodyH, depth + 9.0);
+  const bodyMat = new THREE.MeshStandardMaterial({
+    color: 0x334155,
+    roughness: 0.65,
+    metalness: 0.12
+  });
+  const bodyMesh = new THREE.Mesh(bodyGeo, bodyMat);
+  bodyMesh.position.set(centerX, -rimH - bodyH / 2 - 0.06, centerZ);
+  bodyMesh.castShadow = true;
+  bodyMesh.receiveShadow = true;
+  group.add(bodyMesh);
+
+  // Soft contact shadow plate resting directly on the brochure paper
+  const contactGeo = new THREE.PlaneGeometry(width + 20.0, depth + 20.0);
+  const contactMat = new THREE.MeshBasicMaterial({
+    color: 0x0f172a,
+    transparent: true,
+    opacity: 0.24,
+    depthWrite: false
+  });
+  const contactMesh = new THREE.Mesh(contactGeo, contactMat);
+  contactMesh.rotation.x = -Math.PI / 2;
+  contactMesh.position.set(centerX, -PEDESTAL_HEIGHT + 0.05, centerZ);
+  group.add(contactMesh);
+
+  return group;
+}
+
+// ============================================================================
+// Configure Lightweight Real Shadows on Loaded GLB
+// ============================================================================
+function enableDioramaShadows(root) {
+  const groundGroup = namedGroups.Ground;
+  const tempBox = new THREE.Box3();
+  const tempSize = new THREE.Vector3();
+
+  root.traverse((obj) => {
+    if (!obj.isMesh) return;
+
+    // Determine whether mesh belongs to the Ground group
+    let inGround = false;
+    let p = obj;
+    while (p && p !== root) {
+      if (p === groundGroup) { inGround = true; break; }
+      p = p.parent;
+    }
+
+    obj.receiveShadow = true;
+    if (!inGround) {
+      // All building floors & roofs cast crisp architectural shadows
+      obj.castShadow = true;
+    } else {
+      // Inside Ground: only tall 3D structures (gym, dojo, trees, goals) cast shadows; flat ground planes only receive
+      if (obj.geometry) {
+        if (!obj.geometry.boundingBox) obj.geometry.computeBoundingBox();
+        tempBox.copy(obj.geometry.boundingBox);
+        tempBox.getSize(tempSize);
+        const worldH = tempSize.y * Math.abs(obj.scale.y || 1);
+        obj.castShadow = worldH > 1.2;
+      } else {
+        obj.castShadow = false;
+      }
+    }
+  });
 }
 
 // ============================================================================
@@ -228,7 +368,10 @@ function applyFloorVisibility() {
     }
   });
 
-  // Show only labels matching the currently selected floor
+  // In 「全体」 view with 教室名:OFF, show ONLY the 4 major landmarks so buildings stay the hero
+  const showMajorOnly = isAll && !showRoomLabels;
+  majorLandmarkSprites.forEach((s) => { s.visible = showMajorOnly; });
+
   const activeKey = isAll ? 'all' : fNum;
   Object.keys(labelSpritesByFloor).forEach((key) => {
     const visible = showRoomLabels && String(key) === String(activeKey);
@@ -260,27 +403,37 @@ async function loadCampusAssets() {
     namedGroups[groupName] = root.getObjectByName(groupName) || null;
   });
 
-  // Compute bounding box in original campus meters to center & normalize on pamphlet
-  const box = new THREE.Box3().setFromObject(root);
-  const center = box.getCenter(new THREE.Vector3());
-  const size = box.getSize(new THREE.Vector3());
+  // Compute unscaled horizontal footprint first
+  const rawBox = new THREE.Box3().setFromObject(root);
+  const center = rawBox.getCenter(new THREE.Vector3());
+  const size = rawBox.getSize(new THREE.Vector3());
   const maxHorizontal = Math.max(size.x, size.z, 1);
+
+  // Exaggerate vertical (Y-axis) height by 1.75x for dramatic diorama presence
+  root.scale.set(1, HEIGHT_EXAGGERATION, 1);
+  enableDioramaShadows(root);
 
   baseNormalizeScale = 1.0 / maxHorizontal;
 
-  // Offset group holds BOTH the GLB and the room labels in exact shared coordinates
+  // Build thick diorama pedestal base directly beneath the campus footprint
+  const pedestal = createDioramaPedestal(center.x, center.z, size.x, size.z);
+
+  // Offset group centers the diorama on (0,0) and seats pedestal bottom right on the brochure (y=0)
   modelOffsetGroup = new THREE.Group();
   modelOffsetGroup.name = 'CampusNormalized';
-  modelOffsetGroup.position.set(-center.x, -box.min.y, -center.z);
+  modelOffsetGroup.position.set(-center.x, PEDESTAL_HEIGHT, -center.z);
+  modelOffsetGroup.add(pedestal);
   modelOffsetGroup.add(root);
 
   buildLabelsFromRoomsJson(roomsData);
   modelOffsetGroup.add(labelsGroup);
 
-  // Anchor pivot: rotates Y-up model (+Y) onto MindAR marker normal (+Z)
+  // Anchor pivot: rotates Y-up model (+Y) straight up (+Z) out of horizontal brochure,
+  // with South / Main Entrance (+Z in campus coords) facing cleanly toward the viewer (-Y on brochure)
   mapAnchorPivot = new THREE.Group();
   mapAnchorPivot.name = 'CampusAnchorPivot';
-  mapAnchorPivot.rotation.x = Math.PI / 2;
+  mapAnchorPivot.rotation.set(Math.PI / 2, 0, 0);
+  mapAnchorPivot.position.set(0, 0, 0);
   const s = baseNormalizeScale * currentUserScale;
   mapAnchorPivot.scale.set(s, s, s);
   mapAnchorPivot.add(modelOffsetGroup);
@@ -304,49 +457,76 @@ async function startARSession() {
       throw new Error('targets.mind が見つかりません。パンフレット画像から targets.mind を作成し、同じフォルダに配置してください。');
     }
 
-    // Initialize MindAR with One Euro Filter smoothing to suppress marker jitter
+    // Responsive One Euro Filter tuned for a desk-fixed brochure (eliminates camera lag)
     mindarThree = new MindARThree({
       container: arContainer,
       imageTargetSrc: ASSETS.targets,
       maxTrack: 1,
-      filterMinCF: 0.0001,   // 静止時の細かな揺れを強く抑制
-      filterBeta: 0.001,     // 動きへの追従性と安定性のバランス
-      warmupTolerance: 5,
-      missTolerance: 8,
+      filterMinCF: 0.005,    // 静止時の微ブレを抑えつつ追従遅延を大幅カット
+      filterBeta: 300,       // カメラ移動にキビキビ追従（もっさり感解消）
+      warmupTolerance: 2,
+      missTolerance: 5,
       uiLoading: 'no',
       uiScanning: 'no',
       uiError: 'no'
     });
 
     const { renderer, scene, camera } = mindarThree;
+    // Cap pixelRatio at 2 for crisp visuals without dropping camera FPS on high-DPI phones
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
-
-    // Lightweight bright daytime lighting (no heavy shadows for smooth mobile FPS)
-    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xb8c9b0, 1.15);
-    scene.add(hemiLight);
-
-    const dirLight = new THREE.DirectionalLight(0xfff8eb, 1.25);
-    dirLight.position.set(1.5, 2.5, 2.0);
-    scene.add(dirLight);
-
-    const fillLight = new THREE.DirectionalLight(0xdbeafe, 0.45);
-    fillLight.position.set(-1.5, -1.0, 1.5);
-    scene.add(fillLight);
+    renderer.toneMappingExposure = 1.04;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
     const pivot = await loadCampusAssets();
     const anchor = mindarThree.addAnchor(0);
     anchor.group.add(pivot);
 
+    // Attach lighting directly in anchor space so shadows stay locked to the diorama sun angle
+    const hemiLight = new THREE.HemisphereLight(0xf8fbff, 0x9aa99b, 0.92);
+    hemiLight.position.set(0, 0, 3);
+    anchor.group.add(hemiLight);
+
+    // Primary sunlight from South-East above the brochure casting clear architectural shadows
+    const dirLight = new THREE.DirectionalLight(0xfff8eb, 1.55);
+    dirLight.position.set(1.3, -1.4, 2.3);
+    dirLight.castShadow = true;
+    dirLight.shadow.mapSize.set(1024, 1024);
+    dirLight.shadow.camera.near = 0.2;
+    dirLight.shadow.camera.far = 6.5;
+    const shadowBound = 1.35;
+    dirLight.shadow.camera.left = -shadowBound;
+    dirLight.shadow.camera.right = shadowBound;
+    dirLight.shadow.camera.top = shadowBound;
+    dirLight.shadow.camera.bottom = -shadowBound;
+    dirLight.shadow.bias = -0.0008;
+    dirLight.shadow.normalBias = 0.015;
+    dirLight.target.position.set(0, 0, 0);
+    anchor.group.add(dirLight);
+    anchor.group.add(dirLight.target);
+
+    // Subtle cool rim/fill light from North-West for crisp facade contrast
+    const fillLight = new THREE.DirectionalLight(0xdbeafe, 0.42);
+    fillLight.position.set(-1.4, 1.2, 1.3);
+    anchor.group.add(fillLight);
+
     anchor.onTargetFound = () => {
       trackingDot.classList.add('found');
       trackingText.textContent = 'パンフレットを認識中';
       scanOverlay.classList.add('hidden');
+
+      // Play bounce pop-up animation on first detection or after genuine re-acquisition
+      const now = performance.now();
+      if (!hasSeenTargetOnce || now - lastTargetLostAt > 650) {
+        hasSeenTargetOnce = true;
+        triggerPopUpAnimation();
+      }
     };
 
     anchor.onTargetLost = () => {
+      lastTargetLostAt = performance.now();
       trackingDot.classList.remove('found');
       trackingText.textContent = 'パンフレットを探しています…';
       scanOverlay.classList.remove('hidden');
@@ -361,13 +541,42 @@ async function startARSession() {
     scanOverlay.classList.remove('hidden');
     arControls.classList.remove('hidden');
 
+    // Lean render loop: skip transform updates when idle for maximum mobile FPS
     renderer.setAnimationLoop(() => {
-      // Smoothly interpolate scale when user taps [小] [中] [大]
-      if (mapAnchorPivot && Math.abs(currentUserScale - targetUserScale) > 0.002) {
-        currentUserScale += (targetUserScale - currentUserScale) * 0.16;
-        const s = baseNormalizeScale * currentUserScale;
-        mapAnchorPivot.scale.set(s, s, s);
+      if (mapAnchorPivot) {
+        let dirtyScale = false;
+
+        // Snappy user scale interpolation when tapping [小] [中] [大]
+        const diff = targetUserScale - currentUserScale;
+        if (Math.abs(diff) > 0.001) {
+          currentUserScale += diff * 0.34;
+          if (Math.abs(targetUserScale - currentUserScale) <= 0.001) {
+            currentUserScale = targetUserScale;
+          }
+          dirtyScale = true;
+        }
+
+        if (popAnim) {
+          const t = Math.min(1, (performance.now() - popAnim.start) / popAnim.duration);
+          const eased = easeOutBack(t);
+          const popScale = Math.max(0.05, eased);
+          const s = baseNormalizeScale * currentUserScale * popScale;
+          mapAnchorPivot.scale.set(s, s, s);
+          // Rise smoothly from slightly below brochure with a subtle upward hop
+          const zLift = (1 - t) * -0.04 + Math.sin(t * Math.PI) * 0.03;
+          mapAnchorPivot.position.z = zLift;
+          if (t >= 1) {
+            popAnim = null;
+            mapAnchorPivot.position.z = 0;
+            const finalS = baseNormalizeScale * currentUserScale;
+            mapAnchorPivot.scale.set(finalS, finalS, finalS);
+          }
+        } else if (dirtyScale) {
+          const s = baseNormalizeScale * currentUserScale;
+          mapAnchorPivot.scale.set(s, s, s);
+        }
       }
+
       renderer.render(scene, camera);
     });
   } catch (err) {
@@ -392,10 +601,13 @@ function stopARSession() {
   arRunning = false;
   arContainer.innerHTML = '';
   labelsGroup.clear();
+  majorLandmarkSprites.length = 0;
   Object.keys(labelSpritesByFloor).forEach((k) => { labelSpritesByFloor[k] = []; });
   mindarThree = null;
   mapAnchorPivot = null;
   modelOffsetGroup = null;
+  popAnim = null;
+  hasSeenTargetOnce = false;
 
   arTopbar.classList.add('hidden');
   scanOverlay.classList.add('hidden');
