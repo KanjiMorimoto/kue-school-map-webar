@@ -23,6 +23,26 @@ const SCALE_PRESETS = {
   large: 2.05    // A4よりひと回り大きく机上へ広がる拡大サイズ
 };
 
+// Centralized Pedestal Colors & Lighting (tweakable in 1-2 lines; building base colors come from kue_school_map.glb)
+const COLORS = {
+  pedestalRim: 0xe2e4e1,     // 台座上縁（落ち着いたオフホワイト）
+  pedestalBody: 0x334155,    // 台座本体（スレートネイビー）
+  contactShadow: 0x0f172a    // 紙面接地影
+};
+
+const LIGHTING = {
+  exposure: 1.04,
+  ambientColor: 0xf8fafc,
+  ambientInt: 0.22,
+  hemiSky: 0xfffef8,
+  hemiGround: 0x8fa386,
+  hemiInt: 0.72,
+  sunColor: 0xfff7e8,
+  sunInt: 1.48,
+  fillColor: 0xcfe2ff,
+  fillInt: 0.36
+};
+
 // Frame-rate independent smoothing speed (higher = snappier; bridges 20-30Hz CV into smooth 60fps)
 const POSE_POS_SMOOTH_SPEED = 20.0;
 const POSE_ROT_SMOOTH_SPEED = 18.0;
@@ -276,7 +296,7 @@ function createDioramaPedestal(centerX, centerZ, width, depth) {
   const rimH = 2.4;
   const rimGeo = new THREE.BoxGeometry(width + 5.0, rimH, depth + 5.0);
   const rimMat = new THREE.MeshStandardMaterial({
-    color: 0xe2e8f0,
+    color: COLORS.pedestalRim,
     roughness: 0.72,
     metalness: 0.04
   });
@@ -290,7 +310,7 @@ function createDioramaPedestal(centerX, centerZ, width, depth) {
   const bodyH = PEDESTAL_HEIGHT - rimH;
   const bodyGeo = new THREE.BoxGeometry(width + 9.0, bodyH, depth + 9.0);
   const bodyMat = new THREE.MeshStandardMaterial({
-    color: 0x334155,
+    color: COLORS.pedestalBody,
     roughness: 0.65,
     metalness: 0.12
   });
@@ -303,7 +323,7 @@ function createDioramaPedestal(centerX, centerZ, width, depth) {
   // Soft contact shadow plate resting directly on the brochure paper
   const contactGeo = new THREE.PlaneGeometry(width + 20.0, depth + 20.0);
   const contactMat = new THREE.MeshBasicMaterial({
-    color: 0x0f172a,
+    color: COLORS.contactShadow,
     transparent: true,
     opacity: 0.24,
     depthWrite: false
@@ -503,7 +523,7 @@ async function startARSession() {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.04;
+    renderer.toneMappingExposure = LIGHTING.exposure;
     // Lightweight PCFShadowMap (512x512) keeps clear building shadows without hurting camera FPS
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -519,11 +539,14 @@ async function startARSession() {
     dioramaWorldRoot.add(pivot);
     scene.add(dioramaWorldRoot);
 
-    const hemiLight = new THREE.HemisphereLight(0xf8fbff, 0x9aa99b, 0.94);
+    const ambientLight = new THREE.AmbientLight(LIGHTING.ambientColor, LIGHTING.ambientInt);
+    dioramaWorldRoot.add(ambientLight);
+
+    const hemiLight = new THREE.HemisphereLight(LIGHTING.hemiSky, LIGHTING.hemiGround, LIGHTING.hemiInt);
     hemiLight.position.set(0, 0, 5);
     dioramaWorldRoot.add(hemiLight);
 
-    mainDirLight = new THREE.DirectionalLight(0xfff8eb, 1.52);
+    mainDirLight = new THREE.DirectionalLight(LIGHTING.sunColor, LIGHTING.sunInt);
     mainDirLight.castShadow = true;
     mainDirLight.shadow.mapSize.set(512, 512);
     mainDirLight.shadow.bias = -0.0012;
@@ -533,7 +556,7 @@ async function startARSession() {
     dioramaWorldRoot.add(mainDirLight.target);
     fitShadowFrustumToScale(currentUserScale);
 
-    const fillLight = new THREE.DirectionalLight(0xdbeafe, 0.42);
+    const fillLight = new THREE.DirectionalLight(LIGHTING.fillColor, LIGHTING.fillInt);
     fillLight.position.set(-4.0, 3.5, 4.0);
     dioramaWorldRoot.add(fillLight);
 
